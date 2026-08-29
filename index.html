@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="中国航天科技集团有限公司官方网站——发展航天事业、建设航天强国，运载火箭、卫星与空间应用、航天技术服务。">
+<meta name="keywords" content="中国航天科技集团,CASC,运载火箭,载人航天,探月工程,北斗导航,商业航天,卫星互联网">
+<title>中国航天科技集团有限公司</title>
+<style>
+/* ============ 基础与变量 ============ */
+:root{
+  --navy-950:#050f24;
+  --navy-900:#071a38;
+  --navy-800:#0b2a5b;
+  --navy-700:#123c7a;
+  --navy-600:#1a4a94;
+  --blue-500:#2a6fd4;
+  --blue-100:#e3edfa;
+  --red:#c8102e;
+  --red-deep:#a00c24;
+  --gold:#d9b978;
+  --gold-deep:#b8934a;
+  --ink:#182238;
+  --ink-soft:#3c4862;
+  --gray:#667089;
+  --line:#e4e8f0;
+  --bg:#f4f6fa;
+  --white:#ffffff;
+  --serif:"STZhongsong","SimSun","Noto Serif SC","Source Han Serif SC",serif;
+  --sans:"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Helvetica Neue",Arial,sans-serif;
+  --shadow-lg:0 24px 60px rgba(7,26,56,.18);
+  --shadow-md:0 10px 30px rgba(7,26,56,.10);
+  --shadow-sm:0 4px 14px rgba(7,26,56,.08);
+  --wrap:1200px;
+  --radius:10px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--white);line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none;transition:color .25s}
+ul,ol{list-style:none}
+img,svg{display:block;max-width:100%}
+button{font-family:inherit;border:none;background:none;cursor:pointer}
+.wrap{width:min(var(--wrap),92%);margin:0 auto}
+.section{padding:64px 0 56px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:30px}
+.sec-title{font-family:var(--serif);font-size:30px;font-weight:700;color:var(--navy-800);letter-spacing:2px;display:flex;align-items:center;gap:14px}
+.sec-title::before{content:"";width:6px;height:28px;background:linear-gradient(180deg,var(--red),var(--gold));border-radius:3px;flex:none}
+.sec-title small{font-family:var(--sans);font-size:12px;letter-spacing:3px;color:var(--gray);font-weight:400;text-transform:uppercase}
+.more{font-size:14px;color:var(--gray);display:inline-flex;align-items:center;gap:6px}
+.more:hover{color:var(--red)}
+.more i{font-style:normal;font-size:16px;line-height:1;transition:transform .25s}
+.more:hover i{transform:translateX(4px)}
+
+/* ============ 顶部工具条 ============ */
+.topbar{background:var(--navy-950);color:#9fb2d6;font-size:12.5px}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:36px}
+.topbar-left{display:flex;gap:18px;align-items:center}
+.topbar-links{display:flex;gap:18px}
+.topbar a:hover{color:#fff}
+.topbar .clock{color:var(--gold);letter-spacing:.5px;font-variant-numeric:tabular-nums}
+.topbar-sep{color:#27406e}
+
+/* ============ 顶部标识区 ============ */
+.masthead{background:linear-gradient(135deg,var(--navy-900) 0%,var(--navy-700) 58%,#1c4f9c 100%);position:relative;overflow:hidden}
+.masthead::after{content:"";position:absolute;inset:0;background:
+  radial-gradient(1.5px 1.5px at 12% 30%,#fff8 50%,transparent 51%),
+  radial-gradient(1px 1px at 30% 70%,#fff6 50%,transparent 51%),
+  radial-gradient(1.6px 1.6px at 46% 22%,#fff7 50%,transparent 51%),
+  radial-gradient(1px 1px at 62% 60%,#fff5 50%,transparent 51%),
+  radial-gradient(1.4px 1.4px at 78% 34%,#fff7 50%,transparent 51%),
+  radial-gradient(1px 1px at 90% 72%,#fff5 50%,transparent 51%);
+  pointer-events:none}
+.masthead .wrap{display:flex;align-items:center;justify-content:space-between;padding:26px 0 24px;position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:18px}
+.brand-emblem{flex:none}
+.brand-text{border-left:1px solid rgba(255,255,255,.22);padding-left:18px}
+.brand-cn{font-family:var(--serif);color:#fff;font-size:30px;font-weight:700;letter-spacing:4px;line-height:1.3}
+.brand-en{color:#8fa8d8;font-size:11px;letter-spacing:1.6px;margin-top:2px}
+.mast-right{display:flex;align-items:center;gap:14px}
+.search-box{display:flex;align-items:center;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.25);border-radius:22px;padding:0 6px 0 16px;height:40px;width:280px;backdrop-filter:blur(4px);transition:border-color .25s,background .25s}
+.search-box:focus-within{border-color:var(--gold);background:rgba(255,255,255,.16)}
+.search-box input{flex:1;background:none;border:none;outline:none;color:#fff;font-size:13.5px;min-width:0}
+.search-box input::placeholder{color:#93a8d4}
+.search-box .search-btn{width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;flex:none}
+.search-box .search-btn svg{width:14px;height:14px}
+
+/* ============ 主导航 ============ */
+.mainnav{background:var(--navy-800);position:sticky;top:0;z-index:900;box-shadow:0 6px 24px rgba(7,26,56,.35)}
+.mainnav .wrap{display:flex;align-items:stretch}
+.nav-list{display:flex;flex:1}
+.nav-item{position:relative;flex:1}
+.nav-link{display:flex;align-items:center;justify-content:center;height:56px;color:#dbe6f8;font-size:16.5px;letter-spacing:2px;font-weight:500;position:relative;white-space:nowrap}
+.nav-link:hover,.nav-item.open .nav-link{background:var(--red);color:#fff}
+.nav-link::after{content:"";position:absolute;left:50%;bottom:0;width:0;height:3px;background:var(--gold);transform:translateX(-50%);transition:width .3s}
+.nav-link:hover::after,.nav-item.open .nav-link::after{width:70%}
+.nav-home{flex:0 0 96px}
+.dropdown{position:absolute;top:100%;left:0;min-width:100%;background:#fff;border-radius:0 0 var(--radius) var(--radius);box-shadow:var(--shadow-md);padding:10px 0;opacity:0;visibility:hidden;transform:translateY(10px);transition:.28s;z-index:50}
+.nav-item:hover .dropdown,.nav-item.open .dropdown{opacity:1;visibility:visible;transform:translateY(0)}
+.dropdown a{display:block;padding:9px 26px 9px 30px;color:var(--ink-soft);font-size:14px;letter-spacing:1px;position:relative}
+.dropdown a::before{content:"";position:absolute;left:18px;top:50%;width:5px;height:5px;border-radius:50%;background:var(--gold);transform:translateY(-50%) scale(0);transition:transform .25s}
+.dropdown a:hover{color:var(--red);background:var(--blue-100)}
+.dropdown a:hover::before{transform:translateY(-50%) scale(1)}
+.m-burger{display:none;height:56px;color:#fff;align-items:center;gap:10px;padding:0 18px;font-size:16px;letter-spacing:2px}
+
+/* ============ 焦点图轮播 ============ */
+.hero{position:relative;background:var(--navy-950);overflow:hidden;height:min(560px,58vw);min-height:380px}
+.hero-slide{position:absolute;inset:0;opacity:0;transition:opacity 1s ease;pointer-events:none}
+.hero-slide.active{opacity:1;pointer-events:auto}
+.hero-slide svg{width:100%;height:100%;object-fit:cover}
+.hero-caption{position:absolute;left:0;right:0;bottom:0;padding:26px 0 40px;background:linear-gradient(0deg,rgba(4,12,28,.88) 0%,rgba(4,12,28,.45) 55%,transparent 100%);z-index:5}
+.hero-caption .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:30px}
+.hero-txt h2{font-family:var(--serif);color:#fff;font-size:clamp(22px,3vw,36px);letter-spacing:3px;font-weight:700;text-shadow:0 4px 24px rgba(0,0,0,.5);max-width:760px}
+.hero-txt p{color:#c4d3ef;font-size:14.5px;margin-top:8px;letter-spacing:1px;max-width:640px}
+.hero-txt .tag{display:inline-flex;align-items:center;gap:8px;color:var(--gold);font-size:12.5px;letter-spacing:3px;margin-bottom:10px}
+.hero-txt .tag::before{content:"";width:26px;height:1px;background:var(--gold)}
+.hero-dots{display:flex;gap:10px;padding-bottom:14px;flex:none}
+.hero-dots button{width:34px;height:4px;border-radius:2px;background:rgba(255,255,255,.35);transition:.3s}
+.hero-dots button.active{background:var(--gold)}
+.hero-arrows{position:absolute;top:50%;transform:translateY(-50%);z-index:6;width:46px;height:46px;border-radius:50%;background:rgba(10,22,48,.45);border:1px solid rgba(255,255,255,.25);color:#fff;display:grid;place-items:center;backdrop-filter:blur(3px);transition:.25s}
+.hero-arrows:hover{background:var(--red);border-color:var(--red)}
+.hero-arrows.prev{left:3%}
+.hero-arrows.next{right:3%}
+.hero-arrows svg{width:18px;height:18px}
+
+/* ============ 公告滚动条 ============ */
+.notice{background:#fff;border-bottom:1px solid var(--line)}
+.notice .wrap{display:flex;align-items:center;gap:16px;height:52px}
+.notice-label{flex:none;display:inline-flex;align-items:center;gap:8px;color:var(--red);font-size:14px;font-weight:700;letter-spacing:2px}
+.notice-label svg{width:16px;height:16px}
+.notice-view{position:relative;overflow:hidden;flex:1;height:52px}
+.notice-list{position:absolute;width:100%;animation:noticeUp 18s linear infinite}
+.notice-list:hover{animation-play-state:paused}
+.notice-list a{display:block;height:52px;line-height:52px;color:var(--ink-soft);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.notice-list a:hover{color:var(--red)}
+.notice-list a b{color:var(--gray);font-weight:400;margin-right:12px;font-size:12.5px}
+@keyframes noticeUp{0%,8%{transform:translateY(0)}16%,58%{transform:translateY(-52px)}66%,100%{transform:translateY(-104px)}}
+
+/* ============ 新闻中心 ============ */
+.news-grid{display:grid;grid-template-columns:1.25fr .95fr;gap:44px}
+.headline{display:flex;gap:24px}
+.headline-pic{flex:none;width:340px;border-radius:var(--radius);overflow:hidden;position:relative;box-shadow:var(--shadow-sm)}
+.headline-pic svg{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+.headline-pic .pic-tag{position:absolute;left:0;top:16px;background:var(--red);color:#fff;font-size:12px;letter-spacing:2px;padding:3px 12px 3px 14px;border-radius:0 3px 3px 0}
+.headline-body h3{font-family:var(--serif);font-size:23px;color:var(--navy-800);letter-spacing:1px;line-height:1.5;margin-bottom:12px}
+.headline-body h3 a:hover{color:var(--red)}
+.headline-body p{color:var(--gray);font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.headline-body .h-meta{margin-top:12px;color:#9aa3b8;font-size:12.5px;display:flex;gap:16px}
+.news-list{margin-top:22px}
+.news-list li{display:flex;align-items:baseline;gap:12px;padding:11px 2px;border-bottom:1px dashed var(--line)}
+.news-list li:last-child{border-bottom:none}
+.news-list a{flex:1;font-size:15.5px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative;padding-left:16px}
+.news-list a::before{content:"";position:absolute;left:0;top:50%;width:6px;height:6px;background:var(--gold);transform:translateY(-50%) rotate(45deg);transition:background .25s}
+.news-list li:hover a{color:var(--red)}
+.news-list li:hover a::before{background:var(--red)}
+.news-list .date{flex:none;font-size:13px;color:#a4adbf;font-variant-numeric:tabular-nums}
+
+/* Tab 列表 */
+.news-tabs{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);overflow:hidden}
+.tab-bar{display:flex;background:var(--navy-800)}
+.tab-bar button{flex:1;height:52px;color:#b7c7e6;font-size:16px;letter-spacing:2px;position:relative;transition:.25s}
+.tab-bar button+button::before{content:"";position:absolute;left:0;top:14px;height:24px;width:1px;background:rgba(255,255,255,.18)}
+.tab-bar button.active{background:var(--red);color:#fff;font-weight:600}
+.tab-panels{padding:8px 24px 14px;display:none}
+.tab-panels.active{display:block}
+.tab-panels .news-list li{padding:10.5px 0}
+.tab-panels .news-list a{font-size:14.5px}
+
+/* ============ 数据带 ============ */
+.stats{background:linear-gradient(120deg,var(--navy-950),var(--navy-800) 60%,var(--navy-700));position:relative;overflow:hidden;padding:54px 0}
+.stats::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 20%,rgba(217,185,120,.14),transparent 45%),radial-gradient(circle at 10% 90%,rgba(42,111,212,.25),transparent 40%)}
+.stats .wrap{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;z-index:1}
+.stat{text-align:center;padding:10px 6px;border-left:1px solid rgba(255,255,255,.14)}
+.stat:first-child{border-left:none}
+.stat b{display:block;font-family:var(--serif);font-size:44px;color:#fff;font-weight:700;letter-spacing:1px;line-height:1.15}
+.stat b small{font-size:18px;color:var(--gold);margin-left:2px;font-family:var(--sans)}
+.stat span{color:#93a8d4;font-size:14px;letter-spacing:3px;margin-top:6px;display:block}
+.stats-note{text-align:right;color:#5f739c;font-size:12px;margin-top:22px;position:relative;z-index:1;letter-spacing:1px}
+
+/* ============ 业务领域 ============ */
+.biz-bg{background:var(--bg)}
+.biz-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.biz-card{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);transition:transform .35s,box-shadow .35s;display:flex;flex-direction:column;border:1px solid var(--line)}
+.biz-card:hover{transform:translateY(-8px);box-shadow:var(--shadow-lg)}
+.biz-cover{position:relative;height:190px;overflow:hidden}
+.biz-cover svg{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.biz-card:hover .biz-cover svg{transform:scale(1.06)}
+.biz-cover .biz-no{position:absolute;right:14px;bottom:8px;font-family:var(--serif);font-size:52px;color:rgba(255,255,255,.28);font-weight:700;line-height:1}
+.biz-body{padding:24px 26px 26px;flex:1;display:flex;flex-direction:column}
+.biz-body h3{font-family:var(--serif);font-size:21px;color:var(--navy-800);letter-spacing:2px;margin-bottom:10px}
+.biz-body p{color:var(--gray);font-size:14px;flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.biz-links{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);display:flex;flex-wrap:wrap;gap:8px}
+.biz-links a{font-size:12.5px;color:var(--navy-600);background:var(--blue-100);padding:3px 12px;border-radius:14px;letter-spacing:1px}
+.biz-links a:hover{background:var(--red);color:#fff}
+.projects{margin-top:34px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px 26px;box-shadow:var(--shadow-sm)}
+.projects-label{flex:none;display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:17px;color:var(--navy-800);letter-spacing:2px;font-weight:700}
+.projects-label::before{content:"";width:5px;height:20px;background:var(--red);border-radius:3px}
+.projects a{font-size:13.5px;color:var(--ink-soft);border:1px solid var(--line);padding:5px 16px;border-radius:18px;letter-spacing:1px;transition:.25s}
+.projects a:hover{border-color:var(--red);color:var(--red);background:rgba(200,16,46,.04)}
+
+/* ============ 航天文化 ============ */
+.culture-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+.media-wall{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.media-card{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);aspect-ratio:4/2.6}
+.media-card svg{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.media-card:hover svg{transform:scale(1.07)}
+.media-card .m-title{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 12px;background:linear-gradient(0deg,rgba(5,15,36,.9),transparent);color:#fff;font-size:14.5px;letter-spacing:1.5px}
+.media-card .m-cat{position:absolute;left:12px;top:12px;background:rgba(200,16,46,.92);color:#fff;font-size:11px;padding:2px 10px;border-radius:3px;letter-spacing:2px}
+.video-side{display:flex;flex-direction:column;gap:18px}
+.video-feature{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-md);aspect-ratio:16/9;background:var(--navy-900)}
+.video-feature svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.play-btn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.55);display:grid;place-items:center;backdrop-filter:blur(3px);transition:.3s;z-index:3}
+.play-btn::after{content:"";width:0;height:0;border-left:24px solid #fff;border-top:15px solid transparent;border-bottom:15px solid transparent;margin-left:6px}
+.video-feature:hover .play-btn{background:var(--red);border-color:var(--red);transform:translate(-50%,-50%) scale(1.08)}
+.video-info{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:34px 20px 16px;background:linear-gradient(0deg,rgba(5,15,36,.92),transparent);color:#fff}
+.video-info h4{font-family:var(--serif);font-size:18px;letter-spacing:2px}
+.video-info span{color:#a9bcdf;font-size:12.5px;letter-spacing:1px}
+.video-items{display:flex;gap:14px}
+.video-items .v-item{flex:1;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow-sm);transition:.25s;position:relative}
+.video-items .v-item:hover{border-color:var(--gold-deep);transform:translateY(-4px)}
+.v-item .v-t{font-size:14px;color:var(--ink);letter-spacing:.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.v-item .v-d{color:#a4adbf;font-size:12px;margin-top:6px;display:flex;align-items:center;gap:6px}
+.v-item .v-d::before{content:"▶";color:var(--red);font-size:10px}
+
+/* ============ 特色专题 ============ */
+.spe-bg{background:var(--navy-950);position:relative;overflow:hidden}
+.spe-bg::after{content:"";position:absolute;inset:0;background:
+  radial-gradient(1.5px 1.5px at 8% 20%,#fff6 50%,transparent 51%),
+  radial-gradient(1px 1px at 24% 64%,#fff5 50%,transparent 51%),
+  radial-gradient(1.4px 1.4px at 40% 12%,#fff7 50%,transparent 51%),
+  radial-gradient(1px 1px at 58% 78%,#fff4 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 74% 26%,#fff6 50%,transparent 51%),
+  radial-gradient(1px 1px at 88% 58%,#fff5 50%,transparent 51%),
+  radial-gradient(1.2px 1.2px at 95% 14%,#fff7 50%,transparent 51%);pointer-events:none}
+.spe-bg .sec-title{color:#fff}
+.spe-bg .sec-title small{color:#7c92c0}
+.spe-bg .more{color:#8fa4cf}
+.spe-bg .more:hover{color:var(--gold)}
+.spe-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;position:relative;z-index:1}
+.spe-card{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:16/9;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.spe-card svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.spe-card:hover svg{transform:scale(1.07)}
+.spe-card .s-cap{position:absolute;inset:auto 0 0 0;padding:40px 20px 18px;background:linear-gradient(0deg,rgba(5,15,36,.92),transparent);z-index:2}
+.spe-card .s-cap h4{font-family:var(--serif);color:#fff;font-size:19px;letter-spacing:2px}
+.spe-card .s-cap p{color:#a9bcdf;font-size:12.5px;letter-spacing:1px;margin-top:4px}
+.spe-card .s-idx{position:absolute;left:16px;top:14px;z-index:2;color:var(--gold);font-size:12px;letter-spacing:3px;border:1px solid rgba(217,185,120,.6);padding:2px 10px;border-radius:3px;background:rgba(5,15,36,.4)}
+
+/* ============ 集团网群 + 友情链接 ============ */
+.net-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.net-col{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow-sm)}
+.net-col h4{font-size:15.5px;color:var(--navy-800);letter-spacing:2px;padding-bottom:12px;margin-bottom:12px;border-bottom:2px solid var(--blue-100);display:flex;justify-content:space-between;align-items:center;position:relative}
+.net-col h4::after{content:"";position:absolute;left:0;bottom:-2px;width:42px;height:2px;background:var(--red)}
+.net-col ul{display:flex;flex-wrap:wrap;gap:6px 10px}
+.net-col ul a{font-size:13px;color:var(--ink-soft);padding:2px 10px;background:var(--bg);border-radius:4px;transition:.2s}
+.net-col ul a:hover{background:var(--red);color:#fff}
+.net-col .net-more{font-size:12px;color:var(--gray);font-weight:400;letter-spacing:1px}
+.links-band{margin-top:40px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);overflow:hidden}
+.links-band .link-row{display:flex;align-items:center;border-bottom:1px dashed var(--line)}
+.links-band .link-row:last-child{border-bottom:none}
+.link-cat{flex:none;width:120px;text-align:center;background:var(--blue-100);color:var(--navy-700);font-size:14.5px;letter-spacing:3px;font-weight:600;padding:14px 0;align-self:stretch;display:flex;align-items:center;justify-content:center}
+.link-items{flex:1;display:flex;flex-wrap:wrap;gap:6px 0;padding:10px 24px}
+.link-items a{font-size:13.5px;color:var(--ink-soft);padding:3px 0;margin-right:22px;position:relative}
+.link-items a:not(:last-child)::after{content:"";position:absolute;right:-11px;top:50%;transform:translateY(-50%);width:1px;height:12px;background:var(--line)}
+.link-items a:hover{color:var(--red)}
+
+/* ============ 页脚 ============ */
+footer{background:var(--navy-950);color:#8fa4cf;margin-top:70px}
+.foot-main{padding:52px 0 40px;border-bottom:1px solid #16294f;display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:44px}
+.foot-brand{display:flex;gap:16px;align-items:flex-start}
+.foot-brand .fb-text h5{font-family:var(--serif);color:#fff;font-size:18px;letter-spacing:3px;margin-bottom:8px}
+.foot-brand .fb-text p{font-size:12px;line-height:1.9;color:#6d82ad;letter-spacing:.5px}
+.foot-col h5{color:#c6d4ef;font-size:15px;letter-spacing:2px;margin-bottom:16px;padding-bottom:10px;position:relative}
+.foot-col h5::after{content:"";position:absolute;left:0;bottom:0;width:28px;height:2px;background:var(--gold)}
+.foot-col a{display:block;font-size:13.5px;padding:4.5px 0;color:#7c92c0}
+.foot-col a:hover{color:#fff}
+.foot-contact li{display:flex;gap:10px;font-size:13.5px;padding:5px 0;align-items:baseline}
+.foot-contact .ci{flex:none;color:var(--gold);font-size:13px}
+.foot-sns{display:flex;gap:12px;margin-top:16px}
+.foot-sns .qr{width:74px;text-align:center}
+.foot-sns .qr-box{width:74px;height:74px;background:#fff;border-radius:8px;padding:7px;margin-bottom:6px}
+.foot-sns .qr-box svg{width:100%;height:100%}
+.foot-sns .qr span{font-size:11.5px;color:#6d82ad;letter-spacing:1px}
+.foot-bottom{padding:20px 0 26px;font-size:12.5px;color:#5f739c;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;letter-spacing:.5px}
+.foot-bottom a{margin-right:16px}
+.foot-bottom a:hover{color:#fff}
+.foot-police{display:inline-flex;align-items:center;gap:6px}
+.foot-police svg{width:14px;height:14px}
+
+/* ============ 侧边工具栏 ============ */
+.toolbar{position:fixed;right:22px;bottom:120px;z-index:800;display:flex;flex-direction:column;gap:10px;opacity:0;transform:translateX(20px);transition:.4s;pointer-events:none}
+.toolbar.show{opacity:1;transform:none;pointer-events:auto}
+.tool-btn{width:48px;height:48px;border-radius:10px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-md);display:grid;place-items:center;color:var(--navy-700);transition:.25s;position:relative}
+.tool-btn:hover{background:var(--red);color:#fff;border-color:var(--red)}
+.tool-btn svg{width:20px;height:20px}
+.tool-btn .tip{position:absolute;right:56px;top:50%;transform:translateY(-50%);background:var(--navy-900);color:#fff;font-size:12px;padding:4px 12px;border-radius:4px;white-space:nowrap;opacity:0;pointer-events:none;transition:.25s;letter-spacing:1px}
+.tool-btn:hover .tip{opacity:1}
+
+/* ============ 搜索遮罩 ============ */
+.search-mask{position:fixed;inset:0;background:rgba(5,15,36,.9);backdrop-filter:blur(6px);z-index:1000;display:grid;place-items:center;opacity:0;visibility:hidden;transition:.35s}
+.search-mask.open{opacity:1;visibility:visible}
+.search-panel{width:min(640px,88%);text-align:center}
+.search-panel h3{font-family:var(--serif);color:#fff;font-size:26px;letter-spacing:4px;margin-bottom:28px}
+.search-panel h3 em{color:var(--gold);font-style:normal}
+.search-big{display:flex;background:#fff;border-radius:30px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.search-big input{flex:1;border:none;outline:none;padding:0 30px;font-size:16px;min-width:0}
+.search-big button{background:var(--red);color:#fff;padding:0 38px;font-size:15px;letter-spacing:4px}
+.search-hot{margin-top:22px;color:#7c92c0;font-size:13px;letter-spacing:1px}
+.search-hot a{color:#a9bcdf;margin:0 10px;padding:3px 12px;border:1px solid #2a3f68;border-radius:16px;display:inline-block;margin-bottom:8px}
+.search-hot a:hover{border-color:var(--gold);color:var(--gold)}
+.search-close{position:absolute;top:30px;right:36px;color:#8fa4cf;font-size:30px;line-height:1}
+.search-close:hover{color:#fff}
+
+/* ============ 入场动画 ============ */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.12s}.reveal.d2{transition-delay:.24s}.reveal.d3{transition-delay:.36s}
+
+/* ============ 响应式 ============ */
+@media (max-width:1080px){
+  .news-grid{grid-template-columns:1fr}
+  .culture-grid{grid-template-columns:1fr}
+  .biz-grid,.spe-grid{grid-template-columns:repeat(2,1fr) }
+  .net-grid{grid-template-columns:repeat(2,1fr)}
+  .foot-main{grid-template-columns:1fr 1fr;gap:30px}
+  .nav-link{font-size:15px;letter-spacing:1px}
+  .search-box{width:200px}
+  .brand-cn{font-size:24px}
+}
+@media (max-width:760px){
+  .topbar-left .hide-m,.topbar-links{display:none}
+  .masthead .wrap{flex-direction:column;align-items:flex-start;gap:16px}
+  .search-box{width:100%}
+  .m-burger{display:flex}
+  .nav-list{display:none;position:absolute;top:100%;left:0;right:0;background:var(--navy-800);flex-direction:column;box-shadow:var(--shadow-lg);max-height:70vh;overflow-y:auto}
+  .nav-list.open{display:flex}
+  .nav-item{flex:none;width:100%}
+  .nav-link{justify-content:flex-start;padding:0 22px}
+  .dropdown{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;display:none;background:var(--navy-900);border-radius:0;padding:4px 0}
+  .nav-item.open .dropdown{display:block}
+  .dropdown a{color:#b7c7e6;padding-left:40px}
+  .dropdown a:hover{background:rgba(255,255,255,.06)}
+  .hero{height:64vw;min-height:300px}
+  .hero-arrows{display:none}
+  .biz-grid,.spe-grid,.media-wall,.video-items{grid-template-columns:1fr}
+  .net-grid{grid-template-columns:1fr}
+  .headline{flex-direction:column}
+  .headline-pic{width:100%}
+  .stats .wrap{grid-template-columns:1fr 1fr;gap:0}
+  .stat:nth-child(3){border-left:none;border-top:1px solid rgba(255,255,255,.14)}
+  .stat:nth-child(4){border-top:1px solid rgba(255,255,255,.14)}
+  .foot-main{grid-template-columns:1fr}
+  .section{padding:44px 0 38px}
+  .sec-title{font-size:24px}
+  .projects{padding:14px 16px}
+  .link-cat{width:86px;font-size:12px}
+  .link-items{padding:8px 12px}
+  .link-items a{margin-right:12px;font-size:12.5px}
+  .link-items a:not(:last-child)::after{display:none}
+  .stat b{font-size:34px}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ 顶部工具条 ============ -->
+<div class="topbar">
+  <div class="wrap">
+    <div class="topbar-left">
+      <span>欢迎访问中国航天科技集团有限公司门户网站</span>
+      <span class="clock" id="clock">2026年8月29日 星期六</span>
+    </div>
+    <div class="topbar-links">
+      <a href="#" title="无障碍浏览">无障碍</a><span class="topbar-sep">|</span>
+      <a href="#" title="邮箱系统">邮箱系统</a><span class="topbar-sep">|</span>
+      <a href="#" title="供应商入口">供应商入口</a><span class="topbar-sep">|</span>
+      <a href="#" title="English Version">ENGLISH</a>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 标识区 ============ -->
+<header class="masthead">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="中国航天科技集团有限公司首页">
+      <svg class="brand-emblem" width="76" height="76" viewBox="0 0 76 76" aria-hidden="true">
+        <defs>
+          <linearGradient id="lgEmblem" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#e8c98c"/><stop offset="1" stop-color="#b8934a"/>
+          </linearGradient>
+        </defs>
+        <circle cx="38" cy="38" r="36" fill="none" stroke="url(#lgEmblem)" stroke-width="1.6"/>
+        <ellipse cx="38" cy="38" rx="27" ry="10.5" fill="none" stroke="#d9b978" stroke-width="1.1" transform="rotate(-24 38 38)"/>
+        <path d="M38 12 L41.8 32.5 L62 38 L41.8 43.5 L38 64 L34.2 43.5 L14 38 L34.2 32.5 Z" fill="url(#lgEmblem)"/>
+        <circle cx="38" cy="38" r="3.6" fill="#0b2a5b" stroke="#fff" stroke-width="1.2"/>
+      </svg>
+      <span class="brand-text">
+        <span class="brand-cn">中国航天科技集团有限公司</span>
+        <span class="brand-en">CHINA AEROSPACE SCIENCE AND TECHNOLOGY CORPORATION</span>
+      </span>
+    </a>
+    <div class="mast-right">
+      <form class="search-box" role="search" onsubmit="return doSearch(event)">
+        <input type="text" id="kwSmall" placeholder="请输入关键词，如：长征五号" aria-label="站内搜索">
+        <button class="search-btn" type="submit" aria-label="搜索">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+</header>
+
+<!-- ============ 主导航 ============ -->
+<nav class="mainnav" id="mainnav" aria-label="主导航">
+  <div class="wrap" style="position:relative">
+    <button class="m-burger" id="burger" aria-label="打开菜单">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+      <span>栏目导航</span>
+    </button>
+    <ul class="nav-list" id="navList">
+      <li class="nav-item nav-home"><a class="nav-link" href="#top" data-nav="首页">首页</a></li>
+      <li class="nav-item">
+        <a class="nav-link" href="#about" data-nav="关于我们">关于我们</a>
+        <div class="dropdown">
+          <a href="#about">集团简介</a><a href="#about">领导团队</a><a href="#about">组织机构</a><a href="#about">发展历程</a><a href="#about">资质荣誉</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#news" data-nav="新闻中心">新闻中心</a>
+        <div class="dropdown">
+          <a href="#news">集团要闻</a><a href="#news">党组声音</a><a href="#news">媒体聚焦</a><a href="#news">一线新闻</a><a href="#notice">通知公告</a><a href="#culture">视频中心</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#biz" data-nav="业务领域">业务领域</a>
+        <div class="dropdown">
+          <a href="#biz">运载火箭与发射服务</a><a href="#biz">卫星与空间应用</a><a href="#biz">航天技术应用产业</a><a href="#biz">航天技术服务产业</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#projects" data-nav="重大工程">重大工程</a>
+        <div class="dropdown">
+          <a href="#projects">载人航天工程</a><a href="#projects">探月与深空探测</a><a href="#projects">北斗导航系统</a><a href="#projects">高分辨率对地观测</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#culture" data-nav="航天文化">航天文化</a>
+        <div class="dropdown">
+          <a href="#culture">航天精神</a><a href="#culture">航天科普</a><a href="#culture">网上展馆</a><a href="#culture">航天图书</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#hr" data-nav="人力资源">人力资源</a>
+        <div class="dropdown">
+          <a href="#hr">人才政策</a><a href="#hr">校园招聘</a><a href="#hr">社会招聘</a><a href="#notice">研究生招生</a>
+        </div>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#biz" data-nav="商业航天">商业航天</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="#net" data-nav="集团网群">集团网群</a>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<main id="top">
+
+<!-- ============ 焦点图 ============ -->
+<section class="hero" aria-label="焦点新闻轮播">
+  <!-- 幻灯 1：火箭发射 -->
+  <div class="hero-slide active">
+    <svg viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="hg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050f24"/><stop offset="1" stop-color="#123c7a"/></linearGradient>
+        <radialGradient id="glow1" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".95"/><stop offset=".4" stop-color="#ff9d5c" stop-opacity=".55"/><stop offset="1" stop-color="#ff7a3c" stop-opacity="0"/></radialGradient>
+        <linearGradient id="rktBody" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f5f8ff"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#c3d2ee"/></linearGradient>
+      </defs>
+      <rect width="1200" height="560" fill="url(#hg1)"/>
+      <g fill="#ffffff">
+        <circle cx="60" cy="80" r="1.4" opacity=".8"/><circle cx="180" cy="40" r="1" opacity=".6"/><circle cx="300" cy="130" r="1.6" opacity=".9"/><circle cx="420" cy="60" r="1" opacity=".5"/><circle cx="520" cy="160" r="1.3" opacity=".7"/><circle cx="660" cy="50" r="1" opacity=".6"/><circle cx="780" cy="120" r="1.5" opacity=".8"/><circle cx="900" cy="70" r="1" opacity=".5"/><circle cx="1010" cy="150" r="1.6" opacity=".9"/><circle cx="1120" cy="90" r="1" opacity=".6"/><circle cx="240" cy="230" r="1.2" opacity=".6"/><circle cx="480" cy="260" r="1" opacity=".5"/><circle cx="840" cy="250" r="1.3" opacity=".7"/><circle cx="1060" cy="280" r="1" opacity=".5"/><circle cx="130" cy="330" r="1.4" opacity=".7"/><circle cx="960" cy="360" r="1.2" opacity=".6"/>
+      </g>
+      <path d="M0 560 L0 470 Q140 430 260 462 Q380 495 470 470 L1200 440 L1200 560 Z" fill="#04091a" opacity=".9"/>
+      <ellipse cx="620" cy="540" rx="330" ry="150" fill="url(#glow1)"/>
+      <g transform="translate(596 300)">
+        <path d="M24 130 C10 96 6 70 12 42 L24 -14 L36 42 C42 70 38 96 24 130 Z" fill="url(#rktBody)"/>
+        <path d="M24 -14 L31 26 L24 34 L17 26 Z" fill="#c8102e"/>
+        <rect x="16" y="52" width="16" height="7" fill="#123c7a"/>
+        <rect x="16" y="72" width="16" height="4" fill="#d9b978"/>
+        <circle cx="24" cy="46" r="4.6" fill="#0b2a5b" stroke="#8fa8d8" stroke-width="1.4"/>
+        <path d="M12 96 L-2 122 L14 118 Z" fill="#c8102e"/><path d="M36 96 L50 122 L34 118 Z" fill="#c8102e"/>
+        <path d="M20 128 L24 176 L28 128 Z" fill="#ffb15e" opacity=".9"/>
+        <path d="M14 130 C18 158 30 158 34 130 C30 150 18 150 14 130 Z" fill="#ffe3b0" opacity=".85"/>
+      </g>
+      <path d="M300 560 Q420 520 560 545 Q700 570 820 548 Q940 528 1200 552 L1200 560 Z" fill="#03060f"/>
+    </svg>
+  </div>
+  <!-- 幻灯 2：空间站 -->
+  <div class="hero-slide">
+    <svg viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="hg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#04101f"/><stop offset="1" stop-color="#0d2f63"/></linearGradient>
+        <radialGradient id="earth2" cx=".35" cy=".3" r="1"><stop offset="0" stop-color="#3f7fdd"/><stop offset=".55" stop-color="#1a4a94"/><stop offset="1" stop-color="#071a38"/></radialGradient>
+        <linearGradient id="panel2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1e4f8f"/><stop offset=".5" stop-color="#2a6fd4"/><stop offset="1" stop-color="#173e77"/></linearGradient>
+      </defs>
+      <rect width="1200" height="560" fill="url(#hg2)"/>
+      <g fill="#ffffff"><circle cx="90" cy="60" r="1.3" opacity=".7"/><circle cx="220" cy="110" r="1" opacity=".5"/><circle cx="340" cy="50" r="1.5" opacity=".8"/><circle cx="500" cy="90" r="1" opacity=".6"/><circle cx="640" cy="40" r="1.3" opacity=".7"/><circle cx="760" cy="130" r="1" opacity=".5"/><circle cx="880" cy="70" r="1.5" opacity=".8"/><circle cx="1000" cy="110" r="1" opacity=".6"/><circle cx="1140" cy="50" r="1.4" opacity=".7"/><circle cx="160" cy="200" r="1" opacity=".5"/><circle cx="420" cy="170" r="1.2" opacity=".6"/><circle cx="1040" cy="220" r="1" opacity=".5"/><circle cx="700" cy="210" r="1.3" opacity=".6"/></g>
+      <circle cx="1030" cy="430" r="240" fill="url(#earth2)"/>
+      <path d="M830 400 Q900 380 960 415 Q1010 445 1080 430 Q1130 420 1180 450" fill="none" stroke="#6ea3e8" stroke-width="2" opacity=".35"/>
+      <circle cx="1030" cy="430" r="240" fill="none" stroke="#2a6fd4" stroke-opacity=".4" stroke-width="1.5"/>
+      <ellipse cx="1030" cy="430" rx="300" ry="90" fill="none" stroke="#d9b978" stroke-width="1.2" stroke-dasharray="3 6" opacity=".5" transform="rotate(-14 1030 430)"/>
+      <g transform="translate(430 240)">
+        <rect x="-260" y="14" width="200" height="52" rx="4" fill="url(#panel2)"/>
+        <path d="M-240 14 L-240 66 M-200 14 L-200 66 M-160 14 L-160 66 M-120 14 L-120 66 M-80 14 L-80 66" stroke="#0d2f63" stroke-width="2"/>
+        <rect x="60" y="14" width="200" height="52" rx="4" fill="url(#panel2)"/>
+        <path d="M80 14 L80 66 M120 14 L120 66 M160 14 L160 66 M200 14 L200 66 M240 14 L240 66" stroke="#0d2f63" stroke-width="2"/>
+        <rect x="-52" y="0" width="104" height="80" rx="16" fill="#eef3fd"/>
+        <rect x="-52" y="0" width="104" height="80" rx="16" fill="none" stroke="#b7c7e6" stroke-width="1.5"/>
+        <circle cx="-18" cy="26" r="7" fill="#123c7a"/><circle cx="18" cy="26" r="7" fill="#123c7a"/>
+        <rect x="-70" y="30" width="20" height="20" fill="#c8102e"/>
+        <rect x="50" y="30" width="20" height="20" fill="#c8102e"/>
+        <circle cx="0" cy="46" r="5.6" fill="#d9b978"/>
+      </g>
+    </svg>
+  </div>
+  <!-- 幻灯 3：探月 -->
+  <div class="hero-slide">
+    <svg viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="hg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03080f"/><stop offset="1" stop-color="#0b2547"/></linearGradient>
+        <radialGradient id="moon3" cx=".4" cy=".35" r="1"><stop offset="0" stop-color="#e8e2d4"/><stop offset=".6" stop-color="#b8b2a4"/><stop offset="1" stop-color="#6e6a60"/></radialGradient>
+        <radialGradient id="earth3" cx=".35" cy=".3" r="1"><stop offset="0" stop-color="#5c93e8"/><stop offset="1" stop-color="#123c7a"/></radialGradient>
+      </defs>
+      <rect width="1200" height="560" fill="url(#hg3)"/>
+      <g fill="#ffffff"><circle cx="80" cy="70" r="1.3" opacity=".7"/><circle cx="260" cy="40" r="1.8" opacity=".9"/><circle cx="410" cy="100" r="1" opacity=".5"/><circle cx="560" cy="60" r="1.4" opacity=".8"/><circle cx="700" cy="30" r="1" opacity=".6"/><circle cx="850" cy="90" r="1.5" opacity=".8"/><circle cx="1000" cy="50" r="1" opacity=".5"/><circle cx="1120" cy="110" r="1.6" opacity=".9"/><circle cx="180" cy="170" r="1" opacity=".5"/><circle cx="620" cy="150" r="1.2" opacity=".6"/><circle cx="940" cy="180" r="1" opacity=".5"/><circle cx="340" cy="210" r="1.4" opacity=".7"/></g>
+      <circle cx="170" cy="120" r="34" fill="url(#earth3)"/>
+      <circle cx="170" cy="120" r="34" fill="none" stroke="#8fb3e8" stroke-opacity=".5"/>
+      <path d="M0 430 Q200 380 420 420 Q640 460 860 415 Q1040 380 1200 420 L1200 560 L0 560 Z" fill="url(#moon3)"/>
+      <ellipse cx="300" cy="490" rx="46" ry="10" fill="#9a958a" opacity=".7"/>
+      <ellipse cx="520" cy="515" rx="60" ry="12" fill="#8a857a" opacity=".6"/>
+      <ellipse cx="760" cy="480" rx="36" ry="8" fill="#a09a8e" opacity=".6"/>
+      <ellipse cx="1000" cy="520" rx="52" ry="11" fill="#948f84" opacity=".6"/>
+      <ellipse cx="180" cy="460" rx="26" ry="6" fill="#a8a296" opacity=".6"/>
+      <g transform="translate(600 300)">
+        <path d="M0 40 L0 -6 C0 -14 6 -18 12 -18 C18 -18 24 -14 24 -6 L24 40 Z" fill="#e8e2d4"/>
+        <rect x="8" y="-22" width="8" height="10" fill="#c8102e"/>
+        <path d="M-2 40 L-20 96 L6 96 Z" fill="#b8b2a4"/><path d="M26 40 L44 96 L18 96 Z" fill="#b8b2a4"/>
+        <rect x="-1" y="-40" width="26" height="8" rx="4" fill="#2a6fd4" transform="rotate(-35 12 -36)"/>
+      </g>
+    </svg>
+  </div>
+
+  <button class="hero-arrows prev" id="heroPrev" aria-label="上一张">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4 L7 12 L15 20"/></svg>
+  </button>
+  <button class="hero-arrows next" id="heroNext" aria-label="下一张">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 L17 12 L9 20"/></svg>
+  </button>
+
+  <div class="hero-caption">
+    <div class="wrap">
+      <div class="hero-txt" id="heroTxt">
+        <div class="tag">焦点新闻 · 2026-08-05</div>
+        <h2><a href="#news" style="color:inherit">捷龙三号火箭成功发射东方慧眼高光谱01、02星</a></h2>
+        <p>8月5日10时38分，捷龙三号运载火箭以“一箭双星”方式，将东方慧眼高光谱01、02星准确送入预定轨道，发射任务取得圆满成功。</p>
+      </div>
+      <div class="hero-dots" id="heroDots" role="tablist" aria-label="轮播切换"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 通知公告滚动条 ============ -->
+<section class="notice" id="notice" aria-label="通知公告">
+  <div class="wrap">
+    <span class="notice-label">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 L12 3 L21 11"/><path d="M5 10 V20 H19 V10"/><path d="M10 20 H14 V14 H10 Z"/></svg>
+      通知公告
+    </span>
+    <div class="notice-view">
+      <div class="notice-list">
+        <a href="#"><b>[公告]</b>中国航天科技集团有限公司2026年研究生招生专业目录发布</a>
+        <a href="#"><b>[声明]</b>关于有关企业冒用我集团名义开展经营活动的声明</a>
+        <a href="#"><b>[公告]</b>关于公布打击假冒国企专项行动举报方式的公告</a>
+      </div>
+    </div>
+    <a class="more" href="#">更多<i>›</i></a>
+  </div>
+</section>
+
+<!-- ============ 新闻中心 ============ -->
+<section class="section" id="news" aria-labelledby="newsTitle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="sec-title" id="newsTitle">新闻中心<small>NEWS CENTER</small></h2>
+      <a class="more" href="#">更多新闻<i>›</i></a>
+    </div>
+    <div class="news-grid">
+      <!-- 左：头条 -->
+      <div class="reveal">
+        <div class="headline">
+          <div class="headline-pic">
+            <span class="pic-tag">要闻头条</span>
+            <svg viewBox="0 0 400 300" aria-hidden="true">
+              <defs>
+                <linearGradient id="hpG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b2a5b"/><stop offset="1" stop-color="#2a6fd4"/></linearGradient>
+                <radialGradient id="hpGlow" cx=".5" cy=".9" r=".7"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".9"/><stop offset="1" stop-color="#ff7a3c" stop-opacity="0"/></radialGradient>
+              </defs>
+              <rect width="400" height="300" fill="url(#hpG)"/>
+              <g fill="#fff"><circle cx="40" cy="36" r="1.2" opacity=".7"/><circle cx="120" cy="60" r="1" opacity=".5"/><circle cx="300" cy="30" r="1.4" opacity=".8"/><circle cx="360" cy="90" r="1" opacity=".5"/><circle cx="230" cy="70" r="1.1" opacity=".6"/></g>
+              <ellipse cx="200" cy="270" rx="160" ry="70" fill="url(#hpGlow)"/>
+              <g transform="translate(178 100)">
+                <path d="M22 100 C10 74 7 52 12 28 L22 -22 L32 28 C37 52 34 74 22 100 Z" fill="#fff"/>
+                <path d="M22 -22 L28 18 L22 26 L16 18 Z" fill="#c8102e"/>
+                <rect x="15" y="40" width="14" height="6" fill="#123c7a"/>
+                <circle cx="22" cy="36" r="4" fill="#0b2a5b" stroke="#8fa8d8" stroke-width="1.2"/>
+                <path d="M12 72 L0 94 L14 90 Z" fill="#c8102e"/><path d="M32 72 L44 94 L30 90 Z" fill="#c8102e"/>
+                <path d="M18 98 L22 138 L26 98 Z" fill="#ffb15e" opacity=".9"/>
+              </g>
+              <path d="M0 300 L0 240 Q80 210 160 236 L400 220 L400 300 Z" fill="#04091a" opacity=".85"/>
+            </svg>
+          </div>
+          <div class="headline-body">
+            <h3><a href="#">神舟二十三号乘组在轨满两月 空间科学实验稳步推进</a></h3>
+            <p>连日来，神舟二十三号乘组密切协同，先后完成了空间生命科学、空间材料科学、微重力流体物理等多项空间科学实（试）验项目，并开展了舱内环境整理与设备巡检维护工作，各项任务进展顺利。</p>
+            <div class="h-meta"><span>来源：中国航天报</span><span>2026-07-31</span></div>
+          </div>
+        </div>
+        <ul class="news-list">
+          <li><a href="#">长八甲火箭成功发射卫星互联网低轨23组卫星</a><span class="date">08-04</span></li>
+          <li><a href="#">长六改火箭成功发射通信技术试验卫星二十七号A/B星</a><span class="date">07-30</span></li>
+          <li><a href="#">400伏母线空间电源新体制实现国际首次在轨应用</a><span class="date">07-29</span></li>
+          <li><a href="#">长七改火箭成功发射天链三号01星</a><span class="date">07-29</span></li>
+          <li><a href="#">航天科技集团3项成果入选国资央企“双百”战略资源体系</a><span class="date">07-31</span></li>
+        </ul>
+      </div>
+      <!-- 右：选项卡 -->
+      <div class="news-tabs reveal d1">
+        <div class="tab-bar" role="tablist">
+          <button role="tab" class="active" data-tab="t1">集团要闻</button>
+          <button role="tab" data-tab="t2">党组声音</button>
+          <button role="tab" data-tab="t3">媒体聚焦</button>
+        </div>
+        <div class="tab-panels active" id="t1">
+          <ul class="news-list">
+            <li><a href="#">我国编制完成新版全月地质图</a><span class="date">08-12</span></li>
+            <li><a href="#">航天科技集团多线发力协同应对台风“白海豚”</a><span class="date">08-12</span></li>
+            <li><a href="#">2026年中国航天科普大会暨全国青少年航天创新大赛总决赛成功举办</a><span class="date">08-12</span></li>
+            <li><a href="#">捷龙三号火箭成功发射东方慧眼高光谱01、02星</a><span class="date">08-05</span></li>
+            <li><a href="#">长三乙火箭成功发射天链二号06星</a><span class="date">07-23</span></li>
+            <li><a href="#">航天科技一院成功研制我国首件5米直径复合材料动力舱</a><span class="date">08-14</span></li>
+          </ul>
+        </div>
+        <div class="tab-panels" id="t2">
+          <ul class="news-list">
+            <li><a href="#">集团公司党组理论学习中心组开展专题学习研讨</a><span class="date">08-11</span></li>
+            <li><a href="#">党组声音：加快建设世界一流航天企业集团</a><span class="date">08-08</span></li>
+            <li><a href="#">集团党组部署深化质量提升行动重点任务</a><span class="date">08-02</span></li>
+            <li><a href="#">党组成员赴所属单位开展稳增长工作调研</a><span class="date">07-28</span></li>
+            <li><a href="#">集团党组巡视工作领导小组会议召开</a><span class="date">07-25</span></li>
+            <li><a href="#">集团公司召开2026年年中工作会议</a><span class="date">07-18</span></li>
+          </ul>
+        </div>
+        <div class="tab-panels" id="t3">
+          <ul class="news-list">
+            <li><a href="#">人民日报：航天产业为老区发展注入新动能</a><span class="date">08-13</span></li>
+            <li><a href="#">科技日报：长七改火箭成功发射天链三号01星</a><span class="date">08-10</span></li>
+            <li><a href="#">新华社：从月壤研究看中国探月的科学答卷</a><span class="date">08-09</span></li>
+            <li><a href="#">央视新闻：聚焦卫星互联网组网加速推进</a><span class="date">08-06</span></li>
+            <li><a href="#">光明日报：航天科普点燃青少年科学梦想</a><span class="date">08-03</span></li>
+            <li><a href="#">经济日报：商业航天开辟增长新赛道</a><span class="date">07-30</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 数据带 ============ -->
+<section class="stats" aria-label="集团发展数据">
+  <div class="wrap">
+    <div class="stat reveal"><b><span class="counter" data-target="560">0</span><small>余次</small></b><span>长征系列火箭累计发射</span></div>
+    <div class="stat reveal d1"><b><span class="counter" data-target="1000">0</span><small>余颗</small></b><span>研制发射在轨航天器</span></div>
+    <div class="stat reveal d2"><b><span class="counter" data-target="17">0</span><small>万人</small></b><span>员工队伍规模</span></div>
+    <div class="stat reveal d3"><b><span class="counter" data-target="5">0</span><small>万+件</small></b><span>有效专利持有量</span></div>
+  </div>
+  <div class="wrap"><p class="stats-note">* 数据统计截至 2026 年 8 月</p></div>
+</section>
+
+<!-- ============ 业务领域 ============ -->
+<section class="section biz-bg" id="biz" aria-labelledby="bizTitle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="sec-title" id="bizTitle">业务领域<small>BUSINESS FIELDS</small></h2>
+      <a class="more" href="#">了解更多<i>›</i></a>
+    </div>
+    <div class="biz-grid">
+      <div class="biz-card reveal">
+        <div class="biz-cover">
+          <svg viewBox="0 0 400 190" aria-hidden="true">
+            <defs><linearGradient id="bc1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b2a5b"/><stop offset="1" stop-color="#1e5fbf"/></linearGradient></defs>
+            <rect width="400" height="190" fill="url(#bc1)"/>
+            <g fill="#fff" opacity=".8"><circle cx="50" cy="30" r="1.2"/><circle cx="150" cy="50" r="1"/><circle cx="280" cy="25" r="1.3"/><circle cx="350" cy="60" r="1"/></g>
+            <path d="M0 190 L0 150 Q100 128 200 152 Q300 176 400 150 L400 190 Z" fill="#050f24" opacity=".8"/>
+            <g transform="translate(184 44)">
+              <path d="M16 96 C7 76 5 58 8 38 L16 -8 L24 38 C27 58 25 76 16 96 Z" fill="#fff"/>
+              <path d="M16 -8 L21 22 L16 28 L11 22 Z" fill="#c8102e"/>
+              <rect x="11" y="34" width="10" height="5" fill="#123c7a"/>
+              <path d="M8 68 L-1 86 L10 83 Z" fill="#c8102e"/><path d="M24 68 L33 86 L22 83 Z" fill="#c8102e"/>
+              <path d="M13 94 L16 126 L19 94 Z" fill="#ffb15e" opacity=".9"/>
+            </g>
+            <ellipse cx="200" cy="170" rx="130" ry="26" fill="#ffd9a0" opacity=".25"/>
+          </svg>
+          <span class="biz-no">01</span>
+        </div>
+        <div class="biz-body">
+          <h3>运载火箭与发射服务</h3>
+          <p>以长征系列运载火箭为核心，形成覆盖近地轨道、太阳同步轨道、地球同步转移轨道及地月转移轨道的完整型谱，提供国际一流的商业发射服务与上面级解决方案。</p>
+          <div class="biz-links"><a href="#">长征系列火箭</a><a href="#">发射场服务</a><a href="#">上面级技术</a></div>
+        </div>
+      </div>
+      <div class="biz-card reveal d1">
+        <div class="biz-cover">
+          <svg viewBox="0 0 400 190" aria-hidden="true">
+            <defs><linearGradient id="bc2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d2f63"/><stop offset="1" stop-color="#2a6fd4"/></linearGradient></defs>
+            <rect width="400" height="190" fill="url(#bc2)"/>
+            <g fill="#fff" opacity=".8"><circle cx="60" cy="40" r="1.2"/><circle cx="200" cy="30" r="1.5"/><circle cx="320" cy="45" r="1"/><circle cx="110" cy="70" r="1"/></g>
+            <circle cx="200" cy="150" r="90" fill="#123c7a"/>
+            <circle cx="200" cy="150" r="90" fill="none" stroke="#d9b978" stroke-opacity=".4"/>
+            <ellipse cx="200" cy="150" rx="122" ry="34" fill="none" stroke="#d9b978" stroke-width="1.2" stroke-dasharray="3 5" transform="rotate(-16 200 150)"/>
+            <g transform="translate(200 92)">
+              <rect x="-70" y="-14" width="56" height="28" rx="3" fill="#2a6fd4"/>
+              <path d="M-56 -14 L-56 14 M-42 -14 L-42 14 M-28 -14 L-28 14" stroke="#0d2f63" stroke-width="2"/>
+              <rect x="14" y="-14" width="56" height="28" rx="3" fill="#2a6fd4"/>
+              <path d="M28 -14 L28 14 M42 -14 L42 14 M56 -14 L56 14" stroke="#0d2f63" stroke-width="2"/>
+              <rect x="-16" y="-20" width="32" height="40" rx="9" fill="#eef3fd" stroke="#b7c7e6"/>
+              <circle cx="-5" cy="-8" r="4" fill="#123c7a"/><circle cx="5" cy="-8" r="4" fill="#123c7a"/>
+              <rect x="-12" y="4" width="24" height="6" fill="#c8102e"/>
+            </g>
+          </svg>
+          <span class="biz-no">02</span>
+        </div>
+        <div class="biz-body">
+          <h3>卫星与空间应用</h3>
+          <p>覆盖通信、导航、遥感三大卫星体系，构建天地一体化的空间基础设施，服务国家战略与国计民生，推动卫星资源在数字经济中的规模化应用。</p>
+          <div class="biz-links"><a href="#">卫星通信</a><a href="#">北斗导航</a><a href="#">对地观测</a><a href="#">卫星互联网</a></div>
+        </div>
+      </div>
+      <div class="biz-card reveal d2">
+        <div class="biz-cover">
+          <svg viewBox="0 0 400 190" aria-hidden="true">
+            <defs><linearGradient id="bc3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#071a38"/><stop offset="1" stop-color="#123c7a"/></linearGradient></defs>
+            <rect width="400" height="190" fill="url(#bc3)"/>
+            <g fill="#fff" opacity=".8"><circle cx="70" cy="35" r="1.2"/><circle cx="230" cy="28" r="1.4"/><circle cx="340" cy="55" r="1"/><circle cx="140" cy="60" r="1"/></g>
+            <circle cx="330" cy="130" r="70" fill="#0b2a5b" stroke="#2a6fd4" stroke-opacity=".6"/>
+            <g transform="translate(90 60)">
+              <rect x="0" y="0" width="90" height="62" rx="8" fill="#eef3fd" stroke="#b7c7e6" stroke-width="1.5"/>
+              <rect x="10" y="10" width="70" height="6" rx="3" fill="#c8102e"/>
+              <rect x="10" y="24" width="52" height="4" rx="2" fill="#b7c7e6"/>
+              <rect x="10" y="32" width="60" height="4" rx="2" fill="#b7c7e6"/>
+              <rect x="10" y="44" width="34" height="12" rx="4" fill="#d9b978" opacity=".85"/>
+              <rect x="52" y="44" width="28" height="12" rx="4" fill="#123c7a"/>
+              <rect x="0" y="62" width="90" height="10" fill="#123c7a"/>
+            </g>
+            <path d="M0 190 L0 165 Q120 145 240 168 Q330 182 400 170 L400 190 Z" fill="#050f24" opacity=".7"/>
+            <rect x="200" y="108" width="52" height="3" fill="#d9b978" opacity=".6"/>
+            <rect x="212" y="118" width="52" height="3" fill="#d9b978" opacity=".4"/>
+          </svg>
+          <span class="biz-no">03</span>
+        </div>
+        <div class="biz-body">
+          <h3>航天技术应用与服务</h3>
+          <p>将航天先进技术向国民经济主战场延伸，形成高端装备、节能环保、特种车辆、信息服务等产业板块，以航天品质赋能制造业高质量发展。</p>
+          <div class="biz-links"><a href="#">高端装备</a><a href="#">智能运维</a><a href="#">航天金融服务</a></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="projects reveal" id="projects">
+      <span class="projects-label">国家重大工程</span>
+      <a href="#">载人航天工程</a><a href="#">探月工程</a><a href="#">行星探测重大工程</a><a href="#">北斗卫星导航系统</a><a href="#">高分辨率对地观测系统</a><a href="#">空间基础设施</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 航天文化 ============ -->
+<section class="section" id="culture" aria-labelledby="culTitle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="sec-title" id="culTitle">航天文化<small>SPACE CULTURE</small></h2>
+      <a class="more" href="#">更多内容<i>›</i></a>
+    </div>
+    <div class="culture-grid">
+      <div class="media-wall reveal">
+        <div class="media-card">
+          <span class="m-cat">航天科普</span>
+          <svg viewBox="0 0 300 195" aria-hidden="true">
+            <defs><linearGradient id="mc1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d2f63"/><stop offset="1" stop-color="#1e5fbf"/></linearGradient></defs>
+            <rect width="300" height="195" fill="url(#mc1)"/>
+            <g fill="#fff" opacity=".8"><circle cx="40" cy="30" r="1"/><circle cx="120" cy="50" r="1.3"/><circle cx="250" cy="35" r="1"/><circle cx="190" cy="20" r="1.2"/></g>
+            <circle cx="235" cy="150" r="62" fill="#b8b2a4"/>
+            <circle cx="235" cy="150" r="62" fill="none" stroke="#e8e2d4" stroke-opacity=".5"/>
+            <ellipse cx="220" cy="140" rx="10" ry="4" fill="#8a857a"/><ellipse cx="252" cy="160" rx="8" ry="3.5" fill="#948f84"/>
+            <g transform="translate(80 70)">
+              <path d="M14 70 C7 54 5 40 8 26 L14 -6 L20 26 C23 40 21 54 14 70 Z" fill="#fff"/>
+              <path d="M14 -6 L18 16 L14 21 L10 16 Z" fill="#c8102e"/>
+              <path d="M7 48 L0 62 L10 59 Z" fill="#c8102e"/><path d="M21 48 L28 62 L18 59 Z" fill="#c8102e"/>
+            </g>
+            <path d="M0 195 L0 175 Q60 165 130 178 Q210 190 300 180 L300 195 Z" fill="#04091a" opacity=".7"/>
+          </svg>
+          <span class="m-title">嫦娥六号月壤研究取得新突破</span>
+        </div>
+        <div class="media-card">
+          <span class="m-cat">网上展馆</span>
+          <svg viewBox="0 0 300 195" aria-hidden="true">
+            <defs><linearGradient id="mc2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#071a38"/><stop offset="1" stop-color="#123c7a"/></linearGradient></defs>
+            <rect width="300" height="195" fill="url(#mc2)"/>
+            <g fill="#fff" opacity=".7"><circle cx="50" cy="25" r="1"/><circle cx="200" cy="40" r="1.2"/><circle cx="270" cy="22" r="1"/></g>
+            <rect x="60" y="60" width="180" height="100" rx="6" fill="#0d2f63" stroke="#2a6fd4" stroke-width="2"/>
+            <rect x="60" y="60" width="180" height="14" rx="6" fill="#c8102e"/>
+            <rect x="74" y="88" width="70" height="52" fill="#1a4a94"/>
+            <rect x="156" y="88" width="70" height="52" fill="#1a4a94" opacity=".65"/>
+            <rect x="84" y="98" width="50" height="5" fill="#d9b978" opacity=".8"/>
+            <rect x="84" y="110" width="36" height="4" fill="#8fa8d8" opacity=".7"/>
+            <rect x="166" y="98" width="50" height="5" fill="#8fa8d8" opacity=".6"/>
+            <rect x="166" y="110" width="40" height="4" fill="#8fa8d8" opacity=".5"/>
+            <rect x="88" y="128" width="44" height="8" rx="3" fill="#c8102e"/>
+          </svg>
+          <span class="m-title">中华航天博物馆虚拟展厅</span>
+        </div>
+        <div class="media-card">
+          <span class="m-cat">航天精神</span>
+          <svg viewBox="0 0 300 195" aria-hidden="true">
+            <defs><linearGradient id="mc3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#123c7a"/><stop offset="1" stop-color="#2a6fd4"/></linearGradient></defs>
+            <rect width="300" height="195" fill="url(#mc3)"/>
+            <g fill="#fff" opacity=".8"><circle cx="60" cy="30" r="1"/><circle cx="160" cy="20" r="1.2"/><circle cx="260" cy="45" r="1"/></g>
+            <circle cx="150" cy="98" r="56" fill="none" stroke="#d9b978" stroke-width="2.4"/>
+            <circle cx="150" cy="98" r="44" fill="#0b2a5b"/>
+            <text x="150" y="86" text-anchor="middle" fill="#d9b978" font-size="15" font-family="STZhongsong,SimSun,serif" letter-spacing="2">特别能</text>
+            <text x="150" y="108" text-anchor="middle" fill="#fff" font-size="15" font-family="STZhongsong,SimSun,serif" letter-spacing="2">吃苦 战斗</text>
+            <text x="150" y="130" text-anchor="middle" fill="#fff" font-size="15" font-family="STZhongsong,SimSun,serif" letter-spacing="2">攻关 奉献</text>
+            <path d="M0 195 L0 178 Q80 170 160 180 Q240 190 300 182 L300 195 Z" fill="#050f24" opacity=".7"/>
+          </svg>
+          <span class="m-title">“航天精神大讲堂”走进试验一线</span>
+        </div>
+        <div class="media-card">
+          <span class="m-cat">航天图书</span>
+          <svg viewBox="0 0 300 195" aria-hidden="true">
+            <defs><linearGradient id="mc4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d2f63"/><stop offset="1" stop-color="#1e5fbf"/></linearGradient></defs>
+            <rect width="300" height="195" fill="url(#mc4)"/>
+            <g transform="translate(66 50)">
+              <rect x="0" y="0" width="52" height="96" rx="3" fill="#c8102e"/>
+              <rect x="0" y="0" width="52" height="10" fill="#a00c24"/>
+              <rect x="8" y="22" width="36" height="5" fill="#ffd9a0" opacity=".9"/>
+              <rect x="8" y="32" width="28" height="4" fill="#ffd9a0" opacity=".6"/>
+              <rect x="8" y="78" width="20" height="5" fill="#ffd9a0" opacity=".7"/>
+            </g>
+            <g transform="translate(126 58)">
+              <rect x="0" y="0" width="46" height="88" rx="3" fill="#123c7a"/>
+              <rect x="0" y="0" width="46" height="9" fill="#071a38"/>
+              <rect x="7" y="20" width="32" height="5" fill="#d9b978" opacity=".9"/>
+              <rect x="7" y="30" width="24" height="4" fill="#d9b978" opacity=".6"/>
+            </g>
+            <g transform="translate(180 64)">
+              <rect x="0" y="0" width="40" height="82" rx="3" fill="#eef3fd"/>
+              <rect x="0" y="0" width="40" height="8" fill="#b8934a"/>
+              <rect x="6" y="20" width="28" height="4" fill="#123c7a" opacity=".7"/>
+              <rect x="6" y="28" width="20" height="4" fill="#123c7a" opacity=".5"/>
+            </g>
+            <path d="M0 195 L0 180 Q100 170 200 182 Q260 188 300 184 L300 195 Z" fill="#04091a" opacity=".65"/>
+          </svg>
+          <span class="m-title">《天魂》《通天神箭》系列航天图书</span>
+        </div>
+      </div>
+      <div class="video-side reveal d1" id="hr">
+        <div class="video-feature">
+          <svg viewBox="0 0 640 360" aria-hidden="true">
+            <defs><linearGradient id="vfG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#04101f"/><stop offset="1" stop-color="#123c7a"/></linearGradient></defs>
+            <rect width="640" height="360" fill="url(#vfG)"/>
+            <g fill="#fff" opacity=".8"><circle cx="60" cy="45" r="1.2"/><circle cx="180" cy="30" r="1"/><circle cx="300" cy="60" r="1.4"/><circle cx="440" cy="35" r="1"/><circle cx="560" cy="70" r="1.3"/><circle cx="500" cy="140" r="1"/></g>
+            <circle cx="520" cy="300" r="150" fill="#0b2a5b"/>
+            <circle cx="520" cy="300" r="150" fill="none" stroke="#2a6fd4" stroke-opacity=".5"/>
+            <g transform="translate(230 130)">
+              <rect x="-180" y="12" width="140" height="40" rx="3" fill="#1e4f8f"/>
+              <path d="M-160 12 L-160 52 M-130 12 L-130 52 M-100 12 L-100 52 M-70 12 L-70 52" stroke="#0d2f63" stroke-width="2"/>
+              <rect x="40" y="12" width="140" height="40" rx="3" fill="#1e4f8f"/>
+              <path d="M60 12 L60 52 M90 12 L90 52 M120 12 M120 52 M150 12 L150 52" stroke="#0d2f63" stroke-width="2"/>
+              <rect x="-38" y="0" width="76" height="60" rx="13" fill="#eef3fd" stroke="#b7c7e6"/>
+              <circle cx="-13" cy="20" r="5" fill="#123c7a"/><circle cx="13" cy="20" r="5" fill="#123c7a"/>
+              <rect x="-50" y="24" width="14" height="14" fill="#c8102e"/><rect x="36" y="24" width="14" height="14" fill="#c8102e"/>
+            </g>
+            <path d="M0 360 L0 330 Q140 310 280 335 Q440 360 640 336 L640 360 Z" fill="#03060f" opacity=".8"/>
+          </svg>
+          <button class="play-btn" aria-label="播放视频：神舟二十三号乘组在轨工作纪实"></button>
+          <div class="video-info">
+            <h4>神舟二十三号乘组在轨工作纪实</h4>
+            <span>视频中心 · 05′48″ · 中国航天新闻网站</span>
+          </div>
+        </div>
+        <div class="video-items">
+          <a class="v-item" href="#">
+            <div class="v-t">空间站梦天实验舱科学实验机柜巡检</div>
+            <div class="v-d">03′12″</div>
+          </a>
+          <a class="v-item" href="#">
+            <div class="v-t">长征七号改运载火箭转运纪实</div>
+            <div class="v-d">02′46″</div>
+          </a>
+          <a class="v-item" href="#">
+            <div class="v-t">“中国航天日”主题活动集锦</div>
+            <div class="v-d">04′20″</div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 特色专题 ============ -->
+<section class="section spe-bg" aria-labelledby="speTitle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="sec-title" id="speTitle">特色专题<small>FEATURED TOPICS</small></h2>
+      <a class="more" href="#">全部专题<i>›</i></a>
+    </div>
+    <div class="spe-grid">
+      <a class="spe-card reveal" href="#">
+        <span class="s-idx">专题 · 一</span>
+        <svg viewBox="0 0 400 225" aria-hidden="true">
+          <defs><linearGradient id="sp1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d2f63"/><stop offset="1" stop-color="#1a4a94"/></linearGradient></defs>
+          <rect width="400" height="225" fill="url(#sp1)"/>
+          <g fill="#fff" opacity=".8"><circle cx="70" cy="30" r="1"/><circle cx="200" cy="50" r="1.3"/><circle cx="330" cy="28" r="1"/><circle cx="130" cy="80" r="1.1"/></g>
+          <circle cx="330" cy="70" r="26" fill="#d9b978" opacity=".85"/>
+          <circle cx="330" cy="70" r="34" fill="none" stroke="#d9b978" stroke-opacity=".5"/>
+          <g transform="translate(150 105)">
+            <rect x="-10" y="-46" width="20" height="20" rx="2" fill="#c8102e"/>
+            <path d="M0 -46 L0 -6" stroke="#d9b978" stroke-width="3"/>
+            <path d="M0 -6 L-14 26 L0 20 L14 26 Z" fill="#eef3fd"/>
+            <path d="M0 -2 L0 -40" stroke="#fff" stroke-width="1" opacity=".6"/>
+          </g>
+          <path d="M0 225 L0 200 Q120 180 240 205 Q330 222 400 210 L400 225 Z" fill="#04091a" opacity=".8"/>
+        </svg>
+        <span class="s-cap">
+          <h4>中国航天日主题专题</h4>
+          <p>弘扬航天精神 · 拥抱星辰大海</p>
+        </span>
+      </a>
+      <a class="spe-card reveal d1" href="#">
+        <span class="s-idx">专题 · 二</span>
+        <svg viewBox="0 0 400 225" aria-hidden="true">
+          <defs><linearGradient id="sp2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#071a38"/><stop offset="1" stop-color="#123c7a"/></linearGradient></defs>
+          <rect width="400" height="225" fill="url(#sp2)"/>
+          <g fill="#fff" opacity=".8"><circle cx="50" cy="40" r="1"/><circle cx="170" cy="25" r="1.2"/><circle cx="300" cy="45" r="1"/><circle cx="360" cy="20" r="1.3"/></g>
+          <g transform="translate(200 100)">
+            <ellipse cx="0" cy="18" rx="150" ry="46" fill="none" stroke="#d9b978" stroke-width="1.6" stroke-dasharray="4 7"/>
+            <circle cx="-140" cy="30" r="9" fill="#2a6fd4"/>
+            <circle cx="105" cy="-14" r="12" fill="#c8102e"/>
+            <circle cx="60" cy="38" r="7" fill="#d9b978"/>
+            <circle cx="-70" cy="-20" r="8" fill="#2a6fd4"/>
+          </g>
+          <path d="M0 225 L0 208 Q140 192 280 212 Q350 220 400 214 L400 225 Z" fill="#03060f" opacity=".85"/>
+        </svg>
+        <span class="s-cap">
+          <h4>卫星互联网组网进行时</h4>
+          <p>低轨星座 · 商业航天新赛道</p>
+        </span>
+      </a>
+      <a class="spe-card reveal d2" href="#">
+        <span class="s-idx">专题 · 三</span>
+        <svg viewBox="0 0 400 225" aria-hidden="true">
+          <defs><linearGradient id="sp3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03080f"/><stop offset="1" stop-color="#0b2547"/></linearGradient></defs>
+          <rect width="400" height="225" fill="url(#sp3)"/>
+          <g fill="#fff" opacity=".85"><circle cx="60" cy="25" r="1.1"/><circle cx="150" cy="55" r="1.3"/><circle cx="250" cy="30" r="1"/><circle cx="340" cy="60" r="1.2"/></g>
+          <circle cx="90" cy="55" r="18" fill="#1a4a94"/>
+          <circle cx="90" cy="55" r="26" fill="none" stroke="#8fa8d8" stroke-opacity=".5"/>
+          <path d="M0 190 Q80 160 170 185 Q260 210 340 180 Q380 168 400 178 L400 225 L0 225 Z" fill="#b8b2a4"/>
+          <ellipse cx="130" cy="205" rx="26" ry="6" fill="#8a857a" opacity=".7"/>
+          <ellipse cx="270" cy="212" rx="34" ry="7" fill="#948f84" opacity=".7"/>
+          <g transform="translate(210 110)">
+            <rect x="-16" y="-6" width="32" height="44" rx="6" fill="#eef3fd"/>
+            <rect x="-24" y="8" width="8" height="14" rx="2" fill="#123c7a"/>
+            <rect x="16" y="8" width="8" height="14" rx="2" fill="#123c7a"/>
+            <path d="M-14 38 L-26 76 L-8 72 Z" fill="#b8b2a4"/><path d="M14 38 L26 76 L8 72 Z" fill="#b8b2a4"/>
+            <rect x="-8" y="-16" width="16" height="10" rx="2" fill="#c8102e"/>
+          </g>
+        </svg>
+        <span class="s-cap">
+          <h4>探月工程成果巡礼</h4>
+          <p>月壤研究 · 全月地质图新进展</p>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 集团网群 ============ -->
+<section class="section" id="net" aria-labelledby="netTitle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="sec-title" id="netTitle">集团网群<small>MEMBER NETWORK</small></h2>
+      <a class="more" href="#">查看全部<i>›</i></a>
+    </div>
+    <div class="net-grid">
+      <div class="net-col reveal"><h4>研究院<span class="net-more">8家</span></h4>
+        <ul><li><a href="#">中国运载火箭技术研究院</a></li><li><a href="#">航天动力技术研究院</a></li><li><a href="#">航天推进技术研究院</a></li><li><a href="#">四川航天技术研究院</a></li><li><a href="#">上海航天技术研究院</a></li><li><a href="#">中国航天电子技术研究院</a></li></ul>
+      </div>
+      <div class="net-col reveal d1"><h4>专业公司</h4>
+        <ul><li><a href="#">中国卫通集团</a></li><li><a href="#">中国乐凯集团</a></li><li><a href="#">中国长城工业集团</a></li><li><a href="#">航天投资控股</a></li><li><a href="#">中国航天系统科学与工程研究院</a></li><li><a href="#">航天财务有限责任公司</a></li></ul>
+      </div>
+      <div class="net-col reveal d2"><h4>直属单位</h4>
+        <ul><li><a href="#">中国航天标准化研究院</a></li><li><a href="#">航天档案馆</a></li><li><a href="#">中国宇航出版社</a></li><li><a href="#">中国航天报社</a></li><li><a href="#">神舟传媒</a></li><li><a href="#">航天人才开发交流中心</a></li></ul>
+      </div>
+      <div class="net-col reveal d3"><h4>上市公司</h4>
+        <ul><li><a href="#">中国卫通</a></li><li><a href="#">中国卫星</a></li><li><a href="#">航天电子</a></li><li><a href="#">航天动力</a></li><li><a href="#">航天工程</a></li><li><a href="#">乐凯新材</a></li></ul>
+      </div>
+    </div>
+
+    <div class="links-band reveal">
+      <div class="link-row">
+        <span class="link-cat">政府机构</span>
+        <div class="link-items">
+          <a href="#">中央人民政府</a><a href="#">科学技术部</a><a href="#">工业和信息化部</a><a href="#">国务院国资委</a><a href="#">国家国防科技工业局</a><a href="#">国家航天局</a>
+        </div>
+      </div>
+      <div class="link-row">
+        <span class="link-cat">军工集团</span>
+        <div class="link-items">
+          <a href="#">中国核工业集团</a><a href="#">中国航天科工集团</a><a href="#">中国航空工业集团</a><a href="#">中国船舶集团</a><a href="#">中国兵器工业集团</a><a href="#">中国电子科技集团</a>
+        </div>
+      </div>
+      <div class="link-row">
+        <span class="link-cat">媒体服务</span>
+        <div class="link-items">
+          <a href="#">人民网</a><a href="#">新华网</a><a href="#">央视网</a><a href="#">中国日报网</a><a href="#">央广网</a><a href="#">科技日报</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 关于我们（简介） ============ -->
+<section class="section biz-bg" id="about" aria-labelledby="aboutTitle">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="sec-title" id="aboutTitle">关于我们<small>ABOUT CASC</small></h2>
+      <a class="more" href="#">集团概况<i>›</i></a>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center" class="reveal about-grid">
+      <div>
+        <p style="color:var(--ink-soft);font-size:15.5px;text-indent:2em">中国航天科技集团有限公司是在我国战略高技术领域拥有自主知识产权和著名品牌的特大型高科技企业集团，前身为国防部第五研究院，历经第七机械工业部、航天工业部、航空航天部、中国航天工业总公司、中国航天科技集团的沿革，于1999年7月正式成立。</p>
+        <p style="color:var(--ink-soft);font-size:15.5px;text-indent:2em;margin-top:14px">集团承担着我国运载火箭、载人航天、探月与深空探测、北斗导航等国家重大工程的研制发射任务，致力于发展航天事业、建设航天强国，努力成为世界一流航天企业集团。</p>
+        <div class="biz-links" style="margin-top:22px">
+          <a href="#">集团简介</a><a href="#">发展历程</a><a href="#">组织机构</a><a href="#">联系我们</a>
+        </div>
+      </div>
+      <div style="border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-md)">
+        <svg viewBox="0 0 560 320" aria-hidden="true">
+          <defs>
+            <linearGradient id="abG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b2a5b"/><stop offset="1" stop-color="#2a6fd4"/></linearGradient>
+            <radialGradient id="abEarth" cx=".4" cy=".32" r="1"><stop offset="0" stop-color="#3f7fdd"/><stop offset=".6" stop-color="#1a4a94"/><stop offset="1" stop-color="#071a38"/></radialGradient>
+          </defs>
+          <rect width="560" height="320" fill="url(#abG)"/>
+          <g fill="#fff" opacity=".8"><circle cx="60" cy="40" r="1.2"/><circle cx="180" cy="26" r="1"/><circle cx="300" cy="55" r="1.4"/><circle cx="420" cy="30" r="1"/><circle cx="500" cy="70" r="1.2"/><circle cx="120" cy="100" r="1"/><circle cx="380" cy="110" r="1.1"/></g>
+          <circle cx="470" cy="250" r="120" fill="url(#abEarth)"/>
+          <ellipse cx="470" cy="250" rx="170" ry="50" fill="none" stroke="#d9b978" stroke-width="1.3" stroke-dasharray="3 6" transform="rotate(-16 470 250)"/>
+          <g transform="translate(190 90)">
+            <path d="M14 86 C7 66 5 48 8 30 L14 -8 L20 30 C23 48 21 66 14 86 Z" fill="#fff"/>
+            <path d="M14 -8 L18 14 L14 20 L10 14 Z" fill="#c8102e"/>
+            <rect x="9" y="28" width="10" height="5" fill="#123c7a"/>
+            <path d="M7 58 L0 74 L10 71 Z" fill="#c8102e"/><path d="M21 58 L28 74 L18 71 Z" fill="#c8102e"/>
+            <path d="M11 82 L14 116 L17 82 Z" fill="#ffb15e" opacity=".9"/>
+          </g>
+          <circle cx="255" cy="60" r="4" fill="#d9b978"/>
+          <path d="M0 320 L0 300 Q140 282 300 302 Q440 318 560 308 L560 320 Z" fill="#04091a" opacity=".8"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ 页脚 ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-main">
+      <div class="foot-brand">
+        <svg width="60" height="60" viewBox="0 0 76 76" aria-hidden="true">
+          <circle cx="38" cy="38" r="36" fill="none" stroke="#d9b978" stroke-width="1.6"/>
+          <ellipse cx="38" cy="38" rx="27" ry="10.5" fill="none" stroke="#b8934a" stroke-width="1.1" transform="rotate(-24 38 38)"/>
+          <path d="M38 12 L41.8 32.5 L62 38 L41.8 43.5 L38 64 L34.2 43.5 L14 38 L34.2 32.5 Z" fill="#d9b978"/>
+          <circle cx="38" cy="38" r="3.6" fill="#050f24"/>
+        </svg>
+        <div class="fb-text">
+          <h5>中国航天科技集团有限公司</h5>
+          <p>CHINA AEROSPACE SCIENCE AND<br>TECHNOLOGY CORPORATION</p>
+          <p style="margin-top:10px">发展航天事业 · 建设航天强国</p>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h5>热点栏目</h5>
+        <a href="#news">新闻中心</a><a href="#biz">业务领域</a><a href="#projects">重大工程</a><a href="#hr">人力资源</a><a href="#culture">航天文化</a>
+      </div>
+      <div class="foot-col">
+        <h5>关于集团</h5>
+        <a href="#about">集团简介</a><a href="#about">发展历程</a><a href="#about">组织机构</a><a href="#net">集团网群</a><a href="#notice">通知公告</a>
+      </div>
+      <div class="foot-col">
+        <h5>联系我们</h5>
+        <ul class="foot-contact">
+          <li><span class="ci">地址</span>北京市海淀区阜成路16号</li>
+          <li><span class="ci">邮编</span>100048</li>
+          <li><span class="ci">邮箱</span>zghtw@spacechina.com</li>
+        </ul>
+        <div class="foot-sns">
+          <div class="qr"><div class="qr-box"><svg viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" fill="#fff"/><g fill="#0b2a5b"><rect x="4" y="4" width="16" height="16"/><rect x="8" y="8" width="8" height="8" fill="#fff"/><rect x="40" y="4" width="16" height="16"/><rect x="44" y="8" width="8" height="8" fill="#fff"/><rect x="4" y="40" width="16" height="16"/><rect x="8" y="44" width="8" height="8" fill="#fff"/><rect x="26" y="4" width="4" height="4"/><rect x="32" y="10" width="4" height="4"/><rect x="26" y="16" width="6" height="4"/><rect x="26" y="26" width="6" height="6"/><rect x="36" y="26" width="4" height="4"/><rect x="44" y="26" width="4" height="4"/><rect x="52" y="26" width="4" height="6"/><rect x="26" y="36" width="4" height="4"/><rect x="34" y="34" width="4" height="4"/><rect x="26" y="44" width="4" height="4"/><rect x="34" y="44" width="6" height="4"/><rect x="26" y="52" width="4" height="4"/><rect x="34" y="52" width="4" height="4"/><rect x="44" y="44" width="4" height="4"/><rect x="50" y="50" width="6" height="6"/><rect x="44" y="36" width="6" height="4"/><rect x="52" y="36" width="4" height="4"/><rect x="4" y="26" width="4" height="4"/><rect x="10" y="30" width="4" height="4"/><rect x="16" y="26" width="4" height="6"/></g></svg></div><span>官方微信</span></div>
+          <div class="qr"><div class="qr-box"><svg viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" fill="#fff"/><g fill="#c8102e"><rect x="4" y="4" width="16" height="16"/><rect x="8" y="8" width="8" height="8" fill="#fff"/><rect x="40" y="4" width="16" height="16"/><rect x="44" y="8" width="8" height="8" fill="#fff"/><rect x="4" y="40" width="16" height="16"/><rect x="8" y="44" width="8" height="8" fill="#fff"/><rect x="26" y="6" width="4" height="4"/><rect x="30" y="12" width="4" height="4"/><rect x="26" y="18" width="4" height="4"/><rect x="28" y="28" width="6" height="6"/><rect x="38" y="26" width="4" height="4"/><rect x="46" y="26" width="4" height="4"/><rect x="26" y="38" width="4" height="4"/><rect x="34" y="36" width="4" height="4"/><rect x="42" y="38" width="4" height="4"/><rect x="26" y="46" width="4" height="4"/><rect x="34" y="46" width="4" height="4"/><rect x="44" y="44" width="4" height="4"/><rect x="52" y="44" width="4" height="4"/><rect x="50" y="52" width="6" height="4"/><rect x="38" y="52" width="4" height="4"/><rect x="4" y="26" width="4" height="4"/><rect x="12" y="28" width="4" height="4"/><rect x="18" y="24" width="4" height="4"/></g></svg></div><span>官方微博</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>版权所有 © 中国航天科技集团有限公司&nbsp;&nbsp;京ICP备********号&nbsp;&nbsp;<a href="#" class="foot-police"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 L20 6 V12 C20 17 16.5 20.5 12 22 C7.5 20.5 4 17 4 12 V6 Z"/><path d="M9 12 L11.5 14.5 L15.5 9.5" stroke-linecap="round" stroke-linejoin="round"/></svg>京公网安备 **************号</a></span>
+      <span>建议使用 Chrome / Edge / Firefox 浏览器 · 分辨率 1440×900 及以上</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ 侧边工具栏 ============ -->
+<aside class="toolbar" id="toolbar" aria-label="快捷工具">
+  <button class="tool-btn" id="toSearch" aria-label="站内搜索">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg>
+    <span class="tip">站内搜索</span>
+  </button>
+  <a class="tool-btn" href="mailto:zghtw@spacechina.com" aria-label="邮件联系">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7 L12 13 L21 7"/></svg>
+    <span class="tip">邮件联系</span>
+  </a>
+  <button class="tool-btn" id="toTop" aria-label="返回顶部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20 V5"/><path d="M5.5 11.5 L12 5 L18.5 11.5"/></svg>
+    <span class="tip">返回顶部</span>
+  </button>
+</aside>
+
+<!-- ============ 搜索遮罩 ============ -->
+<div class="search-mask" id="searchMask" role="dialog" aria-modal="true" aria-label="站内搜索">
+  <button class="search-close" id="searchClose" aria-label="关闭搜索">×</button>
+  <div class="search-panel">
+    <h3>站内<em>搜索</em></h3>
+    <form class="search-big" onsubmit="return doSearch(event)">
+      <input type="text" id="kwBig" placeholder="请输入关键词，多个关键词请用空格分隔" aria-label="搜索关键词">
+      <button type="submit">搜 索</button>
+    </form>
+    <div class="search-hot">
+      热门：
+      <a href="#" onclick="return fillKw('长征五号')">长征五号</a>
+      <a href="#" onclick="return fillKw('载人航天')">载人航天</a>
+      <a href="#" onclick="return fillKw('嫦娥')">嫦娥探月</a>
+      <a href="#" onclick="return fillKw('北斗')">北斗导航</a>
+      <a href="#" onclick="return fillKw('卫星互联网')">卫星互联网</a>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================= 基础数据 ================= */
+var slides = [
+  {tag:"焦点新闻 · 2026-08-05", title:"捷龙三号火箭成功发射东方慧眼高光谱01、02星", desc:"8月5日10时38分，捷龙三号运载火箭以“一箭双星”方式，将东方慧眼高光谱01、02星准确送入预定轨道，发射任务取得圆满成功。"},
+  {tag:"在轨运行 · 2026-07-31", title:"神舟二十三号乘组在轨满两月 空间科学实验稳步推进", desc:"乘组密切协同完成多项空间科学实（试）验项目，开展舱内环境整理与设备巡检维护，各项任务进展顺利。"},
+  {tag:"探月成果 · 2026-08-12", title:"我国编制完成新版全月地质图", desc:"在嫦娥工程科学数据基础上，科研团队完成了新版全月地质图的编制，为月球科学研究与后续探测任务提供重要支撑。"}
+];
+var cur = 0, timer = null;
+
+var dotsBox = document.getElementById('heroDots');
+slides.forEach(function(s,i){
+  var b = document.createElement('button');
+  b.setAttribute('role','tab');
+  b.setAttribute('aria-label','第'+(i+1)+'张');
+  if(i===0) b.classList.add('active');
+  b.onclick = function(){ go(i); };
+  dotsBox.appendChild(b);
+});
+
+function renderCaption(i){
+  var s = slides[i];
+  document.getElementById('heroTxt').innerHTML =
+    '<div class="tag">'+s.tag+'</div>'+
+    '<h2><a href="#news" style="color:inherit">'+s.title+'</a></h2>'+
+    '<p>'+s.desc+'</p>';
+}
+function go(i){
+  var els = document.querySelectorAll('.hero-slide');
+  var dots = dotsBox.querySelectorAll('button');
+  els[cur].classList.remove('active');
+  dots[cur].classList.remove('active');
+  cur = (i + els.length) % els.length;
+  els[cur].classList.add('active');
+  dots[cur].classList.add('active');
+  renderCaption(cur);
+  restart();
+}
+function restart(){
+  if(timer) clearInterval(timer);
+  timer = setInterval(function(){ go(cur+1); }, 6000);
+}
+document.getElementById('heroPrev').onclick = function(){ go(cur-1); };
+document.getElementById('heroNext').onclick = function(){ go(cur+1); };
+restart();
+
+/* ================= 选项卡 ================= */
+document.querySelectorAll('.tab-bar button').forEach(function(btn){
+  btn.onclick = function(){
+    document.querySelectorAll('.tab-bar button').forEach(function(b){b.classList.remove('active');});
+    document.querySelectorAll('.tab-panels').forEach(function(p){p.classList.remove('active');});
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+  };
+});
+
+/* ================= 滚动入场 ================= */
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+/* ================= 数字动画 ================= */
+var cio = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(!e.isIntersecting) return;
+    var el = e.target, target = +el.dataset.target, t0 = null;
+    function step(t){
+      if(!t0) t0 = t;
+      var p = Math.min((t - t0)/1600, 1);
+      el.textContent = Math.floor(target * (p<1 ? 1-Math.pow(1-p,3) : 1)).toLocaleString();
+      if(p<1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+    cio.unobserve(el);
+  });
+},{threshold:.4});
+document.querySelectorAll('.counter').forEach(function(el){ cio.observe(el); });
+
+/* ================= 顶部时钟 ================= */
+var weeks = ['日','一','二','三','四','五','六'];
+function tickClock(){
+  var d = new Date();
+  document.getElementById('clock').textContent =
+    d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日 星期'+weeks[d.getDay()];
+}
+tickClock(); setInterval(tickClock, 30000);
+
+/* ================= 侧边工具 ================= */
+var toolbar = document.getElementById('toolbar');
+window.addEventListener('scroll', function(){
+  toolbar.classList.toggle('show', window.scrollY > 500);
+},{passive:true});
+document.getElementById('toTop').onclick = function(){ window.scrollTo({top:0,behavior:'smooth'}); };
+
+/* ================= 搜索 ================= */
+var mask = document.getElementById('searchMask');
+function openSearch(){ mask.classList.add('open'); setTimeout(function(){document.getElementById('kwBig').focus();},200); }
+function closeSearch(){ mask.classList.remove('open'); }
+document.getElementById('toSearch').onclick = openSearch;
+document.getElementById('searchClose').onclick = closeSearch;
+mask.addEventListener('click', function(e){ if(e.target===mask) closeSearch(); });
+document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeSearch(); });
+function fillKw(k){ document.getElementById('kwBig').value = k; return false; }
+function doSearch(e){
+  e.preventDefault();
+  var kw = (e.target.querySelector('input').value || '').trim();
+  alert(kw ? '演示站点：将为您检索“' + kw + '”相关内容' : '请输入搜索关键词');
+  return false;
+}
+
+/* ================= 移动端菜单 ================= */
+var burger = document.getElementById('burger');
+var navList = document.getElementById('navList');
+burger.onclick = function(){
+  var open = navList.classList.toggle('open');
+  burger.querySelector('span').textContent = open ? '关闭菜单' : '栏目导航';
+};
+document.querySelectorAll('#navList .nav-item').forEach(function(item){
+  var link = item.querySelector('.nav-link');
+  if(window.innerWidth <= 760){
+    link.addEventListener('click', function(ev){
+      if(item.querySelector('.dropdown') && !item.classList.contains('open')){
+        ev.preventDefault();
+        item.classList.add('open');
+      }
+    });
+  }
+});
+
+/* 平滑锚点滚动补偿吸顶导航 */
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener('click', function(e){
+    var id = a.getAttribute('href');
+    if(id.length < 2) return;
+    var el = document.querySelector(id);
+    if(!el) return;
+    e.preventDefault();
+    var navH = document.getElementById('mainnav').offsetHeight;
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - navH - 8, behavior:'smooth' });
+    navList.classList.remove('open');
+  });
+});
+</script>
+<style>
+@media (max-width:760px){ .about-grid{grid-template-columns:1fr !important} }
+</style>
+</body>
+</html>
